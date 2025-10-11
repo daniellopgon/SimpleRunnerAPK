@@ -1,4 +1,4 @@
-package com.example.simplerunnerapk
+package com.example.simplerunnerapk.data.local
 
 import android.content.ContentValues
 import android.content.Context

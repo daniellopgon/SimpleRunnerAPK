@@ -1,12 +1,17 @@
-package com.example.simplerunnerapk
+package com.example.simplerunnerapk.presentation.scoreboard
 
 import android.annotation.SuppressLint
-import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.widget.*
+import android.widget.Button
+import android.widget.LinearLayout
+import android.widget.TableLayout
+import android.widget.TableRow
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import com.example.simplerunnerapk.R
+import com.example.simplerunnerapk.data.local.DBHelper
 
-class Scoreboard : AppCompatActivity() {
+class ScoreboardActivity : AppCompatActivity() {
     val db = DBHelper(this, null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -43,8 +48,8 @@ class Scoreboard : AppCompatActivity() {
         rowCols.orientation = LinearLayout.HORIZONTAL;
 
         if(cursor.count>0){
-            nameCol.text = cursor.getString(cursor.getColumnIndex(DBHelper.NAME_COl))
-            scoreCol.text = cursor.getString(cursor.getColumnIndex(DBHelper.SCORE_COL))
+            nameCol.text = cursor.getString(cursor.getColumnIndex(DBHelper.Companion.NAME_COl))
+            scoreCol.text = cursor.getString(cursor.getColumnIndex(DBHelper.Companion.SCORE_COL))
         }
 
         rowCols.addView(nameCol)
@@ -61,8 +66,8 @@ class Scoreboard : AppCompatActivity() {
             scoreCol = TextView(this)
             rowCols.orientation = LinearLayout.HORIZONTAL;
 
-            nameCol.text = cursor.getString(cursor.getColumnIndex(DBHelper.NAME_COl))
-            scoreCol.text = cursor.getString(cursor.getColumnIndex(DBHelper.SCORE_COL))
+            nameCol.text = cursor.getString(cursor.getColumnIndex(DBHelper.Companion.NAME_COl))
+            scoreCol.text = cursor.getString(cursor.getColumnIndex(DBHelper.Companion.SCORE_COL))
             rowCols.addView(nameCol)
             rowCols.addView(scoreCol)
             tableRow.addView(rowCols)
