@@ -1,8 +1,9 @@
-package com.example.simplerunnerapk.domain.repository
+package com.example.simplerunnerapk.data.repository
 
 import com.example.simplerunnerapk.data.local.ScoreDao
 import com.example.simplerunnerapk.data.local.ScoreEntity
 import com.example.simplerunnerapk.domain.model.ScoreModel
+import com.example.simplerunnerapk.domain.repository.ScoreRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject

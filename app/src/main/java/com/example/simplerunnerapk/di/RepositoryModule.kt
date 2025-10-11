@@ -1,7 +1,7 @@
 package com.example.simplerunnerapk.di
 
 import com.example.simplerunnerapk.domain.repository.ScoreRepository
-import com.example.simplerunnerapk.domain.repository.ScoreRepositoryImpl
+import com.example.simplerunnerapk.data.repository.ScoreRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
