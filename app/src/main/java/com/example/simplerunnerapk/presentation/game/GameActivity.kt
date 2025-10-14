@@ -1,6 +1,3 @@
-package com.example.simplerunnerapk.presentation.game
-
-import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
@@ -10,6 +7,7 @@ import android.widget.Button
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.lifecycle.ViewModelProvider
@@ -18,13 +16,16 @@ import com.example.simplerunnerapk.R
 import com.example.simplerunnerapk.infrastructure.engine.InputHandler
 import com.example.simplerunnerapk.presentation.scoreboard.ScoreboardActivity
 import dagger.hilt.android.AndroidEntryPoint
+import jakarta.inject.Inject
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class GameActivity : AppCompatActivity() {
     var display: ConstraintLayout? = null
     var scoreDisplay: TextView? = null
+
+    @Inject
+    lateinit var gameEngine: GameEngine
 
     @Inject
     lateinit var inputHandler: InputHandler
@@ -40,14 +41,12 @@ class GameActivity : AppCompatActivity() {
 
         viewModel = ViewModelProvider(this).get(GameViewModel::class.java)
 
-        // Observar cambios de puntuación
-        lifecycleScope.launch {
-            viewModel.gameScore.collect { score ->
-                scoreDisplay?.text = score.toString()
-            }
-        }
+        gameEngine.initialize(this, display!!)
+        gameEngine.setCallbacks(
+            onGameOver = { score -> showScoreDialog(score) },
+            onScoreUpdate = { score -> scoreDisplay?.text = score.toString() }
+        )
 
-        // Observar fin del juego
         lifecycleScope.launch {
             viewModel.gameEnded.collect { hasEnded ->
                 if (hasEnded) {
@@ -59,12 +58,11 @@ class GameActivity : AppCompatActivity() {
         val displayMetrics = DisplayMetrics()
         windowManager.defaultDisplay.getMetrics(displayMetrics)
 
-        viewModel.startGame(displayMetrics.widthPixels, displayMetrics.heightPixels)
+        gameEngine.setScreenDimensions(displayMetrics.widthPixels, displayMetrics.heightPixels)
+        gameEngine.start()
 
         val gamePrompt = findViewById<Button>(R.id.gamePrompt)
-        inputHandler.setupInput(gamePrompt) { down ->
-            if (down) viewModel.handleInputDown() else viewModel.handleInputUp()
-        }
+        inputHandler.setupInput(gamePrompt)
 
         val bgScroll = AnimationUtils.loadAnimation(this, R.anim.bg_scroll)
         findViewById<ImageView>(R.id.bg).startAnimation(bgScroll)
@@ -96,5 +94,10 @@ class GameActivity : AppCompatActivity() {
         val intent = Intent(this, ScoreboardActivity::class.java)
         startActivity(intent)
         finish()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        gameEngine.stop()
     }
 }

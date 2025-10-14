@@ -1,13 +1,5 @@
-package com.example.simplerunnerapk.di
-
-import com.example.simplerunnerapk.presentation.game.GameActivity
 import com.example.simplerunnerapk.infrastructure.engine.EntityManager
-import com.example.simplerunnerapk.infrastructure.engine.GameEngine
 import com.example.simplerunnerapk.infrastructure.engine.InputHandler
-import com.example.simplerunnerapk.infrastructure.system.CollisionSystem
-import com.example.simplerunnerapk.infrastructure.system.MovementSystem
-import com.example.simplerunnerapk.infrastructure.system.ScoreSystem
-import com.example.simplerunnerapk.infrastructure.system.SpawnSystem
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,39 +17,38 @@ object EngineModule {
 
     @Provides
     @ActivityScoped
-    fun provideSpawnSystem(activity: GameActivity, entityManager: EntityManager): SpawnSystem {
-        return SpawnSystem(activity, entityManager)
+    fun provideSpawnSystem(entityManager: EntityManager): SpawnSystem {
+        return SpawnSystem(entityManager)
     }
 
     @Provides
     @ActivityScoped
-    fun provideCollisionSystem(activity: GameActivity, entityManager: EntityManager): CollisionSystem {
-        return CollisionSystem(activity, entityManager)
+    fun provideCollisionSystem(entityManager: EntityManager): CollisionSystem {
+        return CollisionSystem(entityManager)
     }
 
     @Provides
     @ActivityScoped
-    fun provideMovementSystem(activity: GameActivity, entityManager: EntityManager): MovementSystem {
-        return MovementSystem(activity, entityManager)
+    fun provideMovementSystem(entityManager: EntityManager): MovementSystem {
+        return MovementSystem(entityManager)
     }
 
     @Provides
     @ActivityScoped
-    fun provideScoreSystem(activity: GameActivity): ScoreSystem {
-        return ScoreSystem(activity)
+    fun provideScoreSystem(): ScoreSystem {
+        return ScoreSystem()
     }
 
     @Provides
     @ActivityScoped
     fun provideGameEngine(
-        activity: GameActivity,
         entityManager: EntityManager,
         spawnSystem: SpawnSystem,
         collisionSystem: CollisionSystem,
         movementSystem: MovementSystem,
         scoreSystem: ScoreSystem
     ): GameEngine {
-        return GameEngine(activity, entityManager, spawnSystem, collisionSystem, movementSystem, scoreSystem)
+        return GameEngine(entityManager, spawnSystem, collisionSystem, movementSystem, scoreSystem)
     }
 
     @Provides

@@ -1,11 +1,14 @@
 package com.example.simplerunnerapk.infrastructure.engine
 
+import GameEngine
+import android.annotation.SuppressLint
 import android.view.MotionEvent
 import android.widget.Button
 
 class InputHandler(
     private val gameEngine: GameEngine
 ) {
+    @SuppressLint("ClickableViewAccessibility")
     fun setupInput(button: Button, onInputChange: (isDown: Boolean) -> Unit = {}) {
         button.setOnTouchListener { _, motionEvent ->
             when (motionEvent.action) {

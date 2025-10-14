@@ -1,20 +1,21 @@
-package com.example.simplerunnerapk.infrastructure.engine
-
+import android.content.Context
 import android.widget.ImageView
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.bumptech.glide.Glide
-import com.example.simplerunnerapk.config.GameConstants
-import com.example.simplerunnerapk.presentation.game.GameActivity
-import com.example.simplerunnerapk.domain.model.PlayerModel
-import com.example.simplerunnerapk.infrastructure.entity.PlayerEntity
 import com.example.simplerunnerapk.R
-import com.example.simplerunnerapk.infrastructure.system.CollisionSystem
-import com.example.simplerunnerapk.infrastructure.system.MovementSystem
-import com.example.simplerunnerapk.infrastructure.system.ScoreSystem
-import com.example.simplerunnerapk.infrastructure.system.SpawnSystem
-import kotlinx.coroutines.*
+import com.example.simplerunnerapk.config.GameConstants
+import com.example.simplerunnerapk.domain.model.PlayerModel
+import com.example.simplerunnerapk.infrastructure.engine.EntityManager
+import com.example.simplerunnerapk.infrastructure.entity.PlayerEntity
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class GameEngine(
-    private val activity: GameActivity,
     private val entityManager: EntityManager,
     private val spawnSystem: SpawnSystem,
     private val collisionSystem: CollisionSystem,
@@ -23,7 +24,22 @@ class GameEngine(
 ) {
     private var gameJob: Job? = null
     private var gameCounter = 0
-    private var screenWidth = 0
+    private var context: Context? = null
+    private var display: ConstraintLayout? = null
+
+    fun initialize(context: Context, display: ConstraintLayout) {
+        this.context = context
+        this.display = display
+        spawnSystem.setContext(context, display)
+    }
+
+    fun setCallbacks(
+        onGameOver: (Int) -> Unit,
+        onScoreUpdate: (Int) -> Unit
+    ) {
+        collisionSystem.setCallbacks(onGameOver, onScoreUpdate)
+        scoreSystem.setCallback(onScoreUpdate)
+    }
 
     fun start() {
         gameJob = CoroutineScope(Dispatchers.Default).launch {
@@ -46,16 +62,19 @@ class GameEngine(
         gameJob?.cancel()
     }
 
-    private fun addPlayer() {
-        val playerView = ImageView(activity)
-        activity.runOnUiThread {
-            Glide.with(activity).load(R.drawable.burglar).into(playerView)
-            activity.display?.addView(playerView)
+    private suspend fun addPlayer() {
+        val ctx = context ?: return
+        val playerView = ImageView(ctx)
+
+        withContext(Dispatchers.Main) {
+            Glide.with(ctx).load(R.drawable.burglar).into(playerView)
+            display?.addView(playerView)
             playerView.layoutParams.width = GameConstants.PLAYER_SIZE
             playerView.layoutParams.height = GameConstants.PLAYER_SIZE
             playerView.x = GameConstants.PLAYER_INITIAL_X
             playerView.y = GameConstants.PLAYER_INITIAL_Y
         }
+
         entityManager.addPlayer(
             PlayerEntity(
                 playerView,
@@ -71,8 +90,8 @@ class GameEngine(
 
     private fun update() {
         spawnSystem.update()
-        movementSystem.update()
-        collisionSystem.update()
+        movementSystem.update(display)
+        collisionSystem.update(display)
         scoreSystem.updateScore(collisionSystem.getScore())
     }
 
@@ -83,7 +102,6 @@ class GameEngine(
     }
 
     fun setScreenDimensions(width: Int, height: Int) {
-        screenWidth = width
         spawnSystem.setScreenWidth(width)
     }
 

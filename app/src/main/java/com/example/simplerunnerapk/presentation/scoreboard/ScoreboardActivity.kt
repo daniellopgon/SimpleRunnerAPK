@@ -13,7 +13,6 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.simplerunnerapk.R
 import com.example.simplerunnerapk.domain.model.ScoreModel
-import com.example.simplerunnerapk.presentation.game.GameActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 

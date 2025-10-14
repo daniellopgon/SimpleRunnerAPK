@@ -1,13 +1,11 @@
-package com.example.simplerunnerapk.infrastructure.system
+class ScoreSystem {
+    private var onScoreUpdate: ((Int) -> Unit)? = null
 
-import com.example.simplerunnerapk.presentation.game.GameActivity
+    fun setCallback(onScoreUpdate: (Int) -> Unit) {
+        this.onScoreUpdate = onScoreUpdate
+    }
 
-class ScoreSystem(
-    private val activity: GameActivity
-) {
     fun updateScore(score: Int) {
-        activity.runOnUiThread {
-            activity.scoreDisplay?.text = score.toString()
-        }
+        onScoreUpdate?.invoke(score)
     }
 }

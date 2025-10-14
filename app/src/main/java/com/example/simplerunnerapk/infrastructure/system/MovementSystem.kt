@@ -1,24 +1,22 @@
-package com.example.simplerunnerapk.infrastructure.system
-
+import androidx.constraintlayout.widget.ConstraintLayout
 import com.example.simplerunnerapk.config.GameConstants
-import com.example.simplerunnerapk.presentation.game.GameActivity
 import com.example.simplerunnerapk.infrastructure.engine.EntityManager
+import kotlin.math.abs
 
 class MovementSystem(
-    private val activity: GameActivity,
     private val entityManager: EntityManager
 ) {
-    fun update() {
+    fun update(display: ConstraintLayout?) {
         updatePlayerPosition()
-        updateObstaclePositions()
-        updateCoinPositions()
+        updateObstaclePositions(display)
+        updateCoinPositions(display)
     }
 
     private fun updatePlayerPosition() {
         entityManager.getPlayer()?.let { player ->
             val model = player.model
             if (model.isJumping) {
-                if (Math.abs(player.view.y - GameConstants.PLAYER_INITIAL_Y) >= GameConstants.PLAYER_JUMP_HEIGHT) {
+                if (abs(player.view.y - GameConstants.PLAYER_INITIAL_Y) >= GameConstants.PLAYER_JUMP_HEIGHT) {
                     player.model = model.copy(isJumping = false)
                 } else {
                     player.view.y -= 1f
@@ -30,26 +28,26 @@ class MovementSystem(
         }
     }
 
-    private fun updateObstaclePositions() {
+    private fun updateObstaclePositions(display: ConstraintLayout?) {
         entityManager.getObstacles().forEach { obstacle ->
             if (obstacle.model.x > 0) {
                 obstacle.model = obstacle.model.copy(x = obstacle.model.x - 1)
                 obstacle.view.x = obstacle.model.x
             } else {
                 entityManager.removeObstacle(obstacle)
-                activity.runOnUiThread { activity.display?.removeView(obstacle.view) }
+                display?.removeView(obstacle.view)
             }
         }
     }
 
-    private fun updateCoinPositions() {
+    private fun updateCoinPositions(display: ConstraintLayout?) {
         entityManager.getCoins().forEach { coin ->
             if (coin.model.x > 0) {
                 coin.model = coin.model.copy(x = coin.model.x - 1)
                 coin.view.x = coin.model.x
             } else {
                 entityManager.removeCoin(coin)
-                activity.runOnUiThread { activity.display?.removeView(coin.view) }
+                display?.removeView(coin.view)
             }
         }
     }
