@@ -16,7 +16,7 @@ import com.example.simplerunnerapk.R
 import com.example.simplerunnerapk.infrastructure.engine.InputHandler
 import com.example.simplerunnerapk.presentation.scoreboard.ScoreboardActivity
 import dagger.hilt.android.AndroidEntryPoint
-import jakarta.inject.Inject
+import javax.inject.Inject
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
