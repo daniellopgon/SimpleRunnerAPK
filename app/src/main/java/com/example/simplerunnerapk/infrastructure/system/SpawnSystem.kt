@@ -1,6 +1,7 @@
 package com.example.simplerunnerapk.infrastructure.system
 
 import android.widget.ImageView
+import com.example.simplerunnerapk.config.GameConstants
 import com.example.simplerunnerapk.presentation.game.GameActivity
 import com.example.simplerunnerapk.domain.model.CoinModel
 import com.example.simplerunnerapk.domain.model.ObstacleModel
@@ -16,21 +17,18 @@ class SpawnSystem(
     private val entityManager: EntityManager
 ) {
     private var spawnCounter = 0
-    private val SPAWN_SPEED = 25
-    private val OBS_SIZES = 250
-    private val MON_SIZES = 250
-    private val OBS_LIMIT = 1
-    private val MON_LIMIT = 1
     private var screenWidth = 0
 
     fun update() {
         spawnCounter++
-        if (spawnCounter % SPAWN_SPEED == 0) {
+        if (spawnCounter % GameConstants.SPAWN_SPEED == 0) {
             spawnCounter = 0
-            if (entityManager.getObstacles().size < OBS_LIMIT && Random.nextInt(100) > 90) {
+            if (entityManager.getObstacles().size < GameConstants.OBSTACLE_SPAWN_LIMIT &&
+                Random.nextInt(GameConstants.SPAWN_RANDOM_RANGE) > GameConstants.OBSTACLE_SPAWN_CHANCE) {
                 spawnObstacle()
             }
-            if (entityManager.getCoins().size < MON_LIMIT && Random.nextInt(100) > 90) {
+            if (entityManager.getCoins().size < GameConstants.COIN_SPAWN_LIMIT &&
+                Random.nextInt(GameConstants.SPAWN_RANDOM_RANGE) > GameConstants.COIN_SPAWN_CHANCE) {
                 spawnCoin()
             }
         }
@@ -41,10 +39,12 @@ class SpawnSystem(
         activity.runOnUiThread {
             obstacleView.setImageResource(R.drawable.obstacle)
             activity.display?.addView(obstacleView)
-            obstacleView.layoutParams.width = OBS_SIZES
-            obstacleView.layoutParams.height = OBS_SIZES
+            obstacleView.layoutParams.width = GameConstants.OBSTACLE_SIZE
+            obstacleView.layoutParams.height = GameConstants.OBSTACLE_SIZE
         }
-        entityManager.addObstacle(ObstacleEntity(obstacleView, ObstacleModel(screenWidth.toFloat(), 500f)))
+        entityManager.addObstacle(
+            ObstacleEntity(obstacleView, ObstacleModel(screenWidth.toFloat(), GameConstants.PLAYER_INITIAL_Y))
+        )
     }
 
     private fun spawnCoin() {
@@ -52,10 +52,12 @@ class SpawnSystem(
         activity.runOnUiThread {
             Glide.with(activity).load(R.drawable.money).into(coinView)
             activity.display?.addView(coinView)
-            coinView.layoutParams.width = MON_SIZES
-            coinView.layoutParams.height = MON_SIZES
+            coinView.layoutParams.width = GameConstants.COIN_SIZE
+            coinView.layoutParams.height = GameConstants.COIN_SIZE
         }
-        entityManager.addCoin(CoinEntity(coinView, CoinModel(screenWidth.toFloat(), 500f)))
+        entityManager.addCoin(
+            CoinEntity(coinView, CoinModel(screenWidth.toFloat(), GameConstants.PLAYER_INITIAL_Y))
+        )
     }
 
     fun setScreenWidth(width: Int) {

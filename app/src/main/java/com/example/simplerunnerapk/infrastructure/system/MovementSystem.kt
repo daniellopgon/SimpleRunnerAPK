@@ -1,5 +1,6 @@
 package com.example.simplerunnerapk.infrastructure.system
 
+import com.example.simplerunnerapk.config.GameConstants
 import com.example.simplerunnerapk.presentation.game.GameActivity
 import com.example.simplerunnerapk.infrastructure.engine.EntityManager
 
@@ -7,9 +8,6 @@ class MovementSystem(
     private val activity: GameActivity,
     private val entityManager: EntityManager
 ) {
-    private val PLAYER_JUMP_HEIGHT = 200
-    private val PLAYER_SIZES = 400
-
     fun update() {
         updatePlayerPosition()
         updateObstaclePositions()
@@ -20,12 +18,12 @@ class MovementSystem(
         entityManager.getPlayer()?.let { player ->
             val model = player.model
             if (model.isJumping) {
-                if (Math.abs(player.view.y - 500f) >= PLAYER_JUMP_HEIGHT) {
+                if (Math.abs(player.view.y - GameConstants.PLAYER_INITIAL_Y) >= GameConstants.PLAYER_JUMP_HEIGHT) {
                     player.model = model.copy(isJumping = false)
                 } else {
                     player.view.y -= 1f
                 }
-            } else if (player.view.y < 500f) {
+            } else if (player.view.y < GameConstants.PLAYER_INITIAL_Y) {
                 player.view.y += 1f
             }
             player.model = player.model.copy(y = player.view.y)

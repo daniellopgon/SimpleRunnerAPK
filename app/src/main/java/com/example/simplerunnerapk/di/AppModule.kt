@@ -2,6 +2,7 @@ package com.example.simplerunnerapk.di
 
 import android.content.Context
 import androidx.room.Room
+import com.example.simplerunnerapk.config.GameConstants
 import com.example.simplerunnerapk.data.local.AppDatabase
 import com.example.simplerunnerapk.data.local.ScoreDao
 import dagger.Module
@@ -21,7 +22,7 @@ object AppModule {
         return Room.databaseBuilder(
             context,
             AppDatabase::class.java,
-            "BurglarRunner"
+            GameConstants.DATABASE_NAME
         ).build()
     }
 

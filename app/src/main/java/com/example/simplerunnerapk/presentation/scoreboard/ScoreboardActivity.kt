@@ -9,28 +9,29 @@ import android.widget.TableLayout
 import android.widget.TableRow
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.example.simplerunnerapk.R
 import com.example.simplerunnerapk.domain.model.ScoreModel
-import com.example.simplerunnerapk.domain.usecase.GetScoresUseCase
 import com.example.simplerunnerapk.presentation.game.GameActivity
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class ScoreboardActivity : AppCompatActivity() {
-    @Inject lateinit var getScoresUseCase: GetScoresUseCase
+    private lateinit var viewModel: ScoreboardViewModel
     private val scoreRows = arrayListOf<TableRow>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_scoreboard)
 
+        viewModel = ViewModelProvider(this).get(ScoreboardViewModel::class.java)
+
         val scoreBoard = findViewById<TableLayout>(R.id.scoreBoard)
+
         lifecycleScope.launch {
-            getScoresUseCase().collectLatest { scores ->
+            viewModel.scores.collect { scores ->
                 refreshScoreboard(scoreBoard, scores)
             }
         }
@@ -40,6 +41,7 @@ class ScoreboardActivity : AppCompatActivity() {
             startActivity(intent)
             finish()
         }
+
         findViewById<Button>(R.id.btnBack).setOnClickListener {
             finish()
         }

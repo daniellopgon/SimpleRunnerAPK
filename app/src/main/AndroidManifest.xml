@@ -10,17 +10,16 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.StitchRunner">
         <activity
-            android:name="com.example.com.example.simplerunnerapk.Game"
+            android:name=".presentation.game.GameActivity"
             android:exported="false"
             android:screenOrientation="landscape" />
         <activity
-            android:name="com.example.com.example.simplerunnerapk.Scoreboard"
+            android:name=".presentation.scoreboard.ScoreboardActivity"
             android:exported="false"
             android:screenOrientation="landscape" />
         <activity
-            android:name="com.example.com.example.simplerunnerapk.MainActivity"
-            android:exported="true"
-            android:screenOrientation="landscape">
+            android:name=".presentation.menu.MainActivity"
+            android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
