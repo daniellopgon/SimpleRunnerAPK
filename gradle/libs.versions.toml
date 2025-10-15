@@ -1,4 +1,7 @@
 [versions]
+gradle = "8.13.0"
+kotlin = "2.2.20"
+ksp = "2.0.21-1.0.28"
 hiltAndroid = "2.57.2"
 
 # Core
@@ -7,7 +10,6 @@ appcompat = "1.7.1"
 activity = "1.11.0"
 constraintlayout = "2.2.1"
 material = "1.13.0"
-materialVersion = "1.13.0"
 
 # Coroutines
 coroutinesCore = "1.10.2"
@@ -37,7 +39,7 @@ androidx-constraintlayout = { group = "androidx.constraintlayout", name = "const
 
 # Material Design
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
-material-v1130 = { module = "com.google.android.material:material", version.ref = "materialVersion" }
+gradle = { module = "com.android.tools.build:gradle", version.ref = "gradle" }
 
 # Hilt - Dependency Injection
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hiltAndroid" }
